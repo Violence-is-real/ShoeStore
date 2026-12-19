@@ -1,0 +1,24 @@
+ИСПРАВЛЕНИЕ ОШИБКИ entityFramework В APP.CONFIG
+
+Причина
+В App.config был блок <entityFramework>, но не была зарегистрирована секция с таким именем в <configSections>. Поэтому .NET выдавал ConfigurationErrorsException: «Неизвестный раздел конфигурации entityFramework». Ошибки BaseUriHelper и TraceDependencyProperty возникали при последующей инициализации WPF после этой ошибки конфигурации.
+
+Что исправлено
+В самое начало App.config добавлен блок: «<configSections><section name="entityFramework" type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" /></configSections>». Важно: configSections должен находиться непосредственно после configuration и перед connectionStrings или любыми другими секциями.
+
+Как применить к уже изменённому проекту с EDMX
+1. Закройте приложение и остановите отладку в Visual Studio.
+2. Откройте проектный App.config (в поставке файл называется app.config).
+3. Добавьте блок configSections сразу после открывающего тега configuration. Если в вашем файле уже есть configSections, не создавайте второй такой блок: добавьте внутрь него только элемент section для entityFramework.
+4. Сохраните App.config.
+5. В Visual Studio выполните Build > Clean Solution, затем Build > Rebuild Solution.
+6. Запустите приложение снова.
+
+Проверка NuGet
+В проекте используется EntityFramework 6.4.4 (packages.config). Если после исправления появится ошибка загрузки EntityFramework.dll, в Visual Studio выполните восстановление NuGet-пакетов или в Package Manager Console: Install-Package EntityFramework -Version 6.4.4. Убедитесь, что references EntityFramework и EntityFramework.SqlServer имеют Copy Local = True.
+
+Проверка EDMX
+Модель должна называться ShoeStoreModel.edmx, а сгенерированный контекст — ShoeStoreEntities. Строка подключения в app.config называется ShoeStoreEntities. Если EDMX/контекст вы назвали иначе, используйте фактические имена, которые сгенерировал мастер ADO.NET Entity Data Model.
+
+Важно
+После этого исправления ошибка «Неизвестный раздел конфигурации entityFramework» должна исчезнуть. Среда Linux, в которой подготовлен архив, не позволяет выполнить контрольную сборку WPF под Windows/.NET Framework, поэтому успешный запуск нужно подтвердить в Visual Studio.

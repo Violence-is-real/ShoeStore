@@ -1,0 +1,68 @@
+<Window x:Class="ShoeStore.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказы - ООО «Обувь»" Height="720" Width="1240" Icon="Images/Icon.ico"
+        MinHeight="600" MinWidth="950" WindowStartupLocation="CenterOwner" Background="White"
+        FontFamily="Times New Roman">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#7FFF00" Padding="12">
+            <DockPanel>
+                <TextBlock Text="Заказы" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
+                <StackPanel x:Name="AdminButtons" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Добавить заказ" Margin="5,0" Padding="12,6" Background="#00FA9A" Click="Add_Click"/>
+                    <Button Content="Изменить" Margin="5,0" Padding="12,6" Click="Edit_Click"/>
+                    <Button Content="Удалить" Margin="5,0" Padding="12,6" Background="#F5B7B1" Click="Delete_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <TextBlock DockPanel.Dock="Top" Text="Выберите карточку заказа. Администратор может добавлять, изменять и удалять заказы."
+                   Margin="14,10" Foreground="#555555"/>
+        <ListBox x:Name="OrdersList" Margin="8" BorderThickness="0" Background="White"
+                 HorizontalContentAlignment="Stretch"
+                 SelectionMode="Single" MouseDoubleClick="OrdersList_MouseDoubleClick"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Vertical"/>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="0"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="VerticalContentAlignment" Value="Stretch"/>
+                    <Setter Property="BorderThickness" Value="0"/><Setter Property="Background" Value="Transparent"/><Setter Property="HorizontalAlignment" Value="Stretch"/>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border HorizontalAlignment="Stretch" Margin="4,5" Padding="12"
+                            BorderBrush="#777777" BorderThickness="1" CornerRadius="4" Background="#FFFFFF">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="210"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="5,3,15,3">
+                                <TextBlock Text="{Binding OrderId, StringFormat=Заказ № {0}}" FontSize="19" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Articles, StringFormat=Артикул: {0}}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <TextBlock Text="{Binding Status, StringFormat=Статус заказа: {0}}" Margin="0,3,0,0"/>
+                                <TextBlock Text="{Binding PickupAddress, StringFormat=Адрес пункта выдачи: {0}}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                <TextBlock Text="{Binding OrderDate, StringFormat=Дата заказа: {0}}" Margin="0,3,0,0"/>
+                                <TextBlock Text="{Binding PickupCode, StringFormat=Код получения: {0}}" Margin="0,3,0,0"/>
+                                <TextBlock Text="{Binding Customer, StringFormat=Клиент: {0}}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" Background="#7FFF00" Padding="12" BorderBrush="#777777" BorderThickness="1">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="Дата доставки" FontWeight="Bold" TextAlignment="Center"/>
+                                    <TextBlock Text="{Binding IssueDate}" FontSize="20" FontWeight="Bold"
+                                               TextAlignment="Center" Margin="0,9,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Window>
